@@ -1,0 +1,687 @@
+{
+  "name": "Weekly IG Post Generator - Real Estate News",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "02edabe8-1175-457f-b5d8-26bcda00d655",
+      "name": "Weekly Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        976
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://www.housingwire.com/feed",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "b5ed1870-c7af-4ee3-9a92-cfe46d22f93f",
+      "name": "RSS HousingWire",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "numberInputs": 10
+      },
+      "id": "0beca361-ba66-47d7-947d-817fb37ba9cd",
+      "name": "Merge Feeds 1-10",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        448,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=real+estate+site:therealdeal.com&hl=en-US&gl=US&ceid=US:en",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "024ce0df-c706-44f8-9cc9-2723cbf247b6",
+      "name": "RSS The Real Deal",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        192
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=mortgage+site:nationalmortgagenews.com&hl=en-US&gl=US&ceid=US:en",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "30f6ea2f-46a2-450f-87cc-ce3d978d530d",
+      "name": "RSS National Mortgage",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        384
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://canadianmortgagetrends.com/feed",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "60476947-f692-4489-b3fe-17639efc645c",
+      "name": "RSS Canadian Mortgage Trends",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        576
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://mortgagestrategy.co.uk/feed",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "a2e6e829-00ea-4d11-8eae-d444fc9e1555",
+      "name": "RSS Mortgage Strategy",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        768
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=real+estate+market+updates&hl=en-US&gl=US&ceid=US:en",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "c90e47af-ea2e-4af3-9653-eaa4750f3bf3",
+      "name": "RSS Google News US",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        960
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://detik.com/properti/rss",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "bf26cf60-42e8-4978-876b-204b6cccde6b",
+      "name": "RSS Detik Properti",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        1152
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=properti+site:tempo.co&hl=id&gl=ID&ceid=ID:id",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "e630f0c2-285b-40a8-86b7-e91f9a775765",
+      "name": "RSS Tempo Properti",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        1344
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=properti+site:cnnindonesia.com&hl=id&gl=ID&ceid=ID:id",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "9faf82d2-d1bd-4734-9dfd-ec19e0e94e29",
+      "name": "RSS CNN Indonesia",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        1536
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=properti+site:jawapos.com&hl=id&gl=ID&ceid=ID:id",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "eb2cfee8-5589-4f32-9a3f-b98e75a355fa",
+      "name": "RSS Jawa Pos Properti",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        1728
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=properti+site:liputan6.com&hl=id&gl=ID&ceid=ID:id",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "8973d828-9885-487c-9f5f-932bc2c39af3",
+      "name": "RSS Liputan6 Properti",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        1872
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "8fc76967-4839-4b72-94c5-01861969d874",
+      "name": "Merge All Feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        672,
+        1856
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=berita+properti+indonesia&hl=id&gl=ID&ceid=ID:id",
+        "options": {
+          "ignoreSSL": true
+        }
+      },
+      "id": "aa9c8611-4fb5-4f5d-84e0-27b84ee3036b",
+      "name": "RSS Google News ID",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        2064
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json).filter(a => a && (a.title || a.link));\nconst KEYWORDS = ['propert', 'real estate', 'housing', 'house', 'home ', 'homes', 'homebuy', 'homebuild', 'mortgage', 'rent', 'apartment', 'condo', 'hous', 'realtor', 'listing', 'residential', 'commercial real', 'hunian', 'rumah', 'perumahan', 'hipotek', 'kpr', 'apartemen', 'developer', 'tanah', 'sewa', 'agunan', 'ihpr'];\nfunction isRelevant(a) {\n  const hay = ((a.title || '') + ' ' + (a.contentSnippet || a.content || a.summary || '') + ' ' + (Array.isArray(a.categories) ? a.categories.join(' ') : '')).toLowerCase();\n  return KEYWORDS.some(k => hay.includes(k));\n}\nconst withDate = items.map(a => {\n  const raw = a.isoDate || a.pubDate || a.date || 0;\n  const t = new Date(raw).getTime();\n  return { a, t: isNaN(t) ? 0 : t, rel: isRelevant(a) };\n});\nwithDate.sort((x, y) => y.t - x.t);\nconst relevant = withDate.filter(x => x.rel);\nconst pool = relevant.length ? relevant : withDate;\nconst top = (pool[0] && pool[0].a) || {};\nconst snippetSrc = top.contentSnippet || top.content || top.summary || top.title || '';\nreturn [{ json: {\n  title: (top.title || '').toString().trim(),\n  link: (top.link || top.guid || '').toString().trim(),\n  snippet: snippetSrc.toString().replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 600),\n  pubDate: (top.isoDate || top.pubDate || '').toString(),\n  totalCandidates: items.length,\n  relevantCandidates: relevant.length,\n  usedFallback: relevant.length === 0,\n} }];"
+      },
+      "id": "2afc2e47-3ed5-4d7b-b8ff-c723deed4c12",
+      "name": "Select Latest Article",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        1872
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create an Instagram post based on this property/real estate news article.\n\nTitle: {{ $json.title }}\n\nSummary: {{ $json.snippet }}\n\nSource link: {{ $json.link }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a social media manager for a real estate brand. From a news article, craft one high-quality Instagram post. Write a compelling, professional yet approachable caption that summarizes the key insight and adds value for a property audience. Detect the source language and write the caption in that language (English or Bahasa Indonesia). Return caption, hashtags, and an image_prompt exactly as specified by the output schema."
+        }
+      },
+      "id": "1c217154-9d29-49a3-bbf5-a7f4d4373ae5",
+      "name": "Generate Post Content",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1120,
+        1872
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "92addc92-66ca-4951-812d-e52e435af434",
+      "name": "Content Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1136,
+        2096
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "xpTpsztuC8kuu1CW",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\"type\":\"object\",\"properties\":{\"caption\":{\"type\":\"string\",\"description\":\"Engaging Instagram caption, 2-4 short paragraphs, no hashtags here. Match the language of the source article (English or Indonesian).\"},\"hashtags\":{\"type\":\"string\",\"description\":\"A single line of 8-15 relevant hashtags separated by spaces, each starting with #\"}},\"required\":[\"caption\",\"hashtags\"]}"
+      },
+      "id": "1c29a526-47a9-4447-8ad1-ea64adb6e407",
+      "name": "Post Format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1264,
+        2096
+      ]
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v21.0",
+        "node": "17841436457424072",
+        "edge": "media",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "image_url",
+                "value": "https://raw.githubusercontent.com/hanssbtn/n8n-instagram-property-news-poster/main/Placeholder.jpg"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $(\"Generate Post Content\").item.json.output.caption }}\n\n{{ $(\"Generate Post Content\").item.json.output.hashtags }}\n\nSource: {{ $(\"Select Latest Article\").item.json.link }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "787d3c83-a095-4e6e-a48e-0d3db6f547da",
+      "name": "Create IG Media Container",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        1872
+      ],
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "6c6h95Dz9jvBI9GP",
+          "name": "Facebook Graph account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v21.0",
+        "node": "17841436457424072",
+        "edge": "media_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "creation_id",
+                "value": "={{ $json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "89e42a9e-3b13-4fa1-aae9-749ddb17b09f",
+      "name": "Publish IG Media",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        1872
+      ],
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "6c6h95Dz9jvBI9GP",
+          "name": "Facebook Graph account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Weekly Trigger": {
+      "main": [
+        [
+          {
+            "node": "RSS HousingWire",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS The Real Deal",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS National Mortgage",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Canadian Mortgage Trends",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Mortgage Strategy",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Google News US",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Detik Properti",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Tempo Properti",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS CNN Indonesia",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Jawa Pos Properti",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Liputan6 Properti",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Google News ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS HousingWire": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Feeds 1-10": {
+      "main": [
+        [
+          {
+            "node": "Merge All Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS The Real Deal": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "RSS National Mortgage": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "RSS Canadian Mortgage Trends": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "RSS Mortgage Strategy": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "RSS Google News US": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "RSS Detik Properti": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "RSS Tempo Properti": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 7
+          }
+        ]
+      ]
+    },
+    "RSS CNN Indonesia": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 8
+          }
+        ]
+      ]
+    },
+    "RSS Jawa Pos Properti": {
+      "main": [
+        [
+          {
+            "node": "Merge Feeds 1-10",
+            "type": "main",
+            "index": 9
+          }
+        ]
+      ]
+    },
+    "RSS Liputan6 Properti": {
+      "main": [
+        [
+          {
+            "node": "Merge All Feeds",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge All Feeds": {
+      "main": [
+        [
+          {
+            "node": "Select Latest Article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Google News ID": {
+      "main": [
+        [
+          {
+            "node": "Merge All Feeds",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Select Latest Article": {
+      "main": [
+        [
+          {
+            "node": "Generate Post Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Post Content": {
+      "main": [
+        [
+          {
+            "node": "Create IG Media Container",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Post Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Format": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate Post Content",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create IG Media Container": {
+      "main": [
+        [
+          {
+            "node": "Publish IG Media",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "errorWorkflow": "v8HqwWRDrrH3BvLC"
+  },
+  "versionId": "f8ec0514-51de-4b82-8970-687a27debc21",
+  "meta": {
+    "instanceId": "b32a229efc4bba9defb987cf697fa716932d666b3925ab4cc30cd102fb498f87"
+  },
+  "nodeGroups": [],
+  "id": "pKJpEBGTesxnPYjN",
+  "tags": []
+}
